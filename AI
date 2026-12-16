@@ -9,3 +9,32 @@ Goal: Use the 20–30 existing agent-generated PRs as a pilot to build a repeata
 Done when: Every pilot PR has a review status and a link to its evidence or an explicit reason it couldn’t be verified. Reviewers can focus on exceptions instead of rechecking every PR from scratch.
 
 For approval: Are these the right five deliverables? I’d start by confirming the wording standard on three representative PRs before rolling it out to the batch.
+
+#####################################
+I’d make PR #1 a writing standard plus a template. The template tells the agent where to put information. The writing standard tells it what it can claim and how to say it plainly.
+
+Three sources gave me a good starting point: Google’s engineering guide says the first line should stand on its own and describe the actual change. GitHub’s review guide emphasizes context, evidence, and where the reviewer should focus. Google’s technical writing guide recommends direct, conversational language over formal or wordy prose.
+
+I’d put these five rules in your agent’s writing instructions:
+1. Name what the diff does. Start with a concrete verb and name the dataset or check. Use Add, Flag, or Document for detection or reporting. Use Fix only when the diff changes the faulty behavior.
+2. Separate observation, change, and validation. “The query found duplicates” is an observation. “This PR adds an alert” is a change. “The test caught the duplicates” is validation. Don’t present one as proof of another.
+3. Be exact about numbers and scope. “7 duplicate device IDs in the Dec 1 partition” is clearer than “multiple duplication anomalies.” Say whether you counted IDs, rows, or extra rows. Include the denominator when reporting a rate.
+4. State uncertainty once, plainly. Write “Root cause unknown” or “Not tested on production data.” Avoid “potentially indicative of” and don’t turn a hypothesis into a fact.
+5. Write for the reviewer’s next action. Lead with the point, use short sentences, and link to the query or test output instead of pasting logs. Add a reviewer question only when there’s a real decision to make.
+
+<!-- Title: <Verb> <specific change> in <dataset or component> -->
+
+## What changed
+<!-- In one sentence, say what the diff does. If it only adds detection,
+     don't imply that it fixes existing records. -->
+
+## Why
+<!-- State the observed problem, where it occurred, and why it matters
+     if known. Link to the evidence. Keep unverified causes out. -->
+
+## Validation
+<!-- Name the check or test, the data or scope, and the result.
+     If not run, say so. Note any limitation that affects review. -->
+
+<!-- Optional: add “Reviewer focus” only if you need a decision
+     or want reviewers to start with a specific file or check. -->

@@ -1,0 +1,7 @@
+Weekly Update 12/14-12/18: Data Quality Audit Workflow
+
+Starting point: The data-quality agent was already built and had generated approximately 20–30 PRs. This week focused on making those findings easier to review, verify, and track.
+- Findings register and writing standard: Shifted the design from one PR or Jira ticket per finding to a versioned file in the repo. Drafted guidelines that separate the observation, evidence, and proposed action in plain language.
+- Ontology and audit trail: Designed a six-category issue hierarchy and created a color-coded mockup. Defined how each finding links to its scan evidence, reviewer decision, action owner, and recheck result without overwriting prior history.
+- Evaluation and feedback: Designed automated checks to verify findings and fixes, with an advisory LLM judge for clarity and unsupported claims. Reviewer corrections will feed into regression tests.
+Next: Map the existing PRs into the register, then pilot one duplicate-key finding from detection through human review and revalidation.
